@@ -1,0 +1,31 @@
+/* Ferramentas grátis — usa as cores e componentes do styles.css do Nitidez 10 Pro */
+.sec-tools{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:stretch}
+.tool{display:flex;flex-direction:column;gap:12px;padding:22px}
+.tool-head{display:flex;align-items:flex-start;gap:12px}
+.tool-head h3{font-size:19px;font-weight:700;letter-spacing:-.01em}
+.tool-sub{font-size:14px;color:var(--ink3);margin-top:3px;line-height:1.35}
+.tool-chip{margin-left:auto;align-self:flex-start}
+.tool-ico{flex:none;width:48px;height:48px;border-radius:14px;display:inline-flex;align-items:center;justify-content:center;background:var(--teal-l);color:var(--teal-d)}
+.tool .lbl{display:block;margin-top:4px}
+.tool-field{display:flex;gap:8px;align-items:stretch}
+.tool-field .inp{flex:1;min-width:0;padding:13px 14px;font-size:15px}
+.tool-field .inp:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 4px var(--teal-l)}
+.tool-field .inp.is-bad{border-color:var(--err);box-shadow:0 0 0 4px #FDE8EE}
+.tool-field .inp.is-ok{border-color:var(--teal-d)}
+.tool-paste{flex:none}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--surface2);padding:5px;border-radius:16px}
+.seg-b{display:flex;flex-direction:column;align-items:center;gap:1px;border:0;background:transparent;border-radius:12px;padding:9px 8px;font:600 15px/1.2 var(--font);color:var(--ink2);cursor:pointer;transition:background .15s,color .15s,box-shadow .15s}
+.seg-b .seg-s{font-size:12px;font-weight:700;letter-spacing:.04em;color:var(--ink3)}
+.seg-b:hover{color:var(--ink)}
+.seg-b.is-on{background:#fff;color:var(--ink);box-shadow:0 4px 14px -6px rgba(11,31,42,.35)}
+.seg-b.is-on .seg-s{color:var(--teal-d)}
+.tool-go{margin-top:auto}
+.tool-msg{margin-top:0}
+.tool-msg.is-info{background:#FFF3D1;color:var(--amber-d)}
+.tool-msg b{font-weight:700}
+.tools-note{margin:22px auto 0;max-width:760px;text-align:center;font-size:14.5px;color:var(--amber-d);background:#FFF3D1;border-radius:14px;padding:12px 16px}
+.tools-legal{max-width:760px;margin:12px auto 0;line-height:1.5}
+@media (max-width:980px){.tools{grid-template-columns:1fr;max-width:560px;margin:0 auto}}
+@media (max-width:560px){.tool{padding:18px}.tool-chip{display:none}.tool-field{flex-direction:column}.tool-paste{width:100%}.sec-tools .sec-head .btn{width:100%}}
+.sec-tools .sec-head>div{max-width:700px}

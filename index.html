@@ -1,0 +1,585 @@
+<!doctype html>
+<html lang="pt-BR">
+<head><meta charset="utf-8">
+
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nitidez 10 Pro — Seu vídeo em 1080p Full HD com IA</title>
+<meta name="description" content="Envie seu vídeo em 360p ou 720p e receba uma versão em 1080p Full HD mais nítida, gerada por IA. Vídeos de até 15 segundos. Pague só quando baixar: Pix R$ 1,87 ou cartão R$ 1,99 por vídeo, ou pacote de 5 vídeos por R$ 9,35 (Pix) / R$ 9,95 (cartão).">
+<meta name="theme-color" content="#0F2440">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="img/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="512x512" href="img/icon-512.png">
+<link rel="stylesheet" href="styles.css?v=20261206a">
+<link rel="stylesheet" href="ferramentas.css?v=20261211a">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="#topo" aria-label="Nitidez 10 Pro — início">
+      <img class="brand-icon" src="img/icone-64.png" width="36" height="36" alt="">
+      <span class="brand-name">Nitidez <b>10</b> Pro</span>
+    </a>
+    <nav class="nav" aria-label="Principal">
+      <a href="#como-funciona">Como funciona</a>
+      <a href="#fotos">Fotos grátis</a>
+      <a href="#ferramentas">Ferramentas grátis</a>
+      <a href="#precos">Preços</a>
+      <a href="#duvidas">Dúvidas</a>
+    </nav>
+    <div class="session" id="sessionBox">
+      <button class="btn btn-outline btn-sm" id="entrarBtn" type="button">Entrar</button>
+      <div class="session-on" id="sessionOn" hidden>
+        <span class="session-mail" id="sessionMail"></span>
+        <button class="linkbtn session-out" id="sairBtn" type="button">Sair</button>
+      </div>
+    </div>
+    <a class="btn btn-dark btn-sm" href="#enviar">Melhorar meu vídeo</a>
+  </div>
+    <div class="manut-banner" id="avisoManutencao" role="status" hidden>
+      <div class="wrap manut-banner-in">
+        <strong>Pausa para manutenção</strong>
+        <p>O processamento pago de vídeos está pausado por alguns instantes para manutenção. Por enquanto não estamos aceitando novos pagamentos. Você ainda pode enviar seu vídeo e ver a prévia grátis. Volte em breve!</p>
+      </div>
+    </div>
+</header>
+
+<main id="topo">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-left">
+        <span class="pill"><i class="dot"></i> IA que leva 360p e 720p para 1080p Full HD</span>
+        <h1>Vídeo borrado?<br>Seu vídeo em <span class="hl">1080p Full HD</span> com IA.</h1>
+        <p class="lead">Envie o arquivo, veja a prévia e pague só quando for baixar. Entre com o e-mail para testar — sem assinatura.</p>
+
+        <div class="compare" id="compare" style="--pos:50%">
+          <img class="cmp-img" src="img/depois-1080p.jpg" alt="Rua colorida de cidade litorânea ao entardecer, em 1080p Full HD nítido" width="1280" height="720" draggable="false">
+          <div class="cmp-before" aria-hidden="true">
+            <img class="cmp-img" src="img/antes-360p.jpg" alt="" width="1280" height="720" draggable="false">
+          </div>
+          <span class="tag tag-l">360p · borrado</span>
+          <span class="tag tag-r">1080p Full HD</span>
+          <div class="cmp-line" aria-hidden="true"><span class="cmp-knob"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span></div>
+          <input class="cmp-range" id="cmpRange" type="range" min="0" max="100" value="50" aria-label="Comparar antes (360p) e depois (1080p Full HD). Arraste para os lados.">
+        </div>
+        <p class="cmp-hint">Arraste o controle para comparar o antes e o depois.</p>
+      </div>
+
+      <div class="hero-right" id="enviar">
+        <div class="card upload-card" id="uploadCard" data-state="vazio">
+
+          <div class="st st-vazio">
+            <div class="card-head">
+              <h2>Envie seu vídeo</h2>
+              <span class="chip">360p / 720p → 1080p Full HD</span>
+            </div>
+            <div class="drop" id="drop" tabindex="0" role="button" aria-label="Arraste um vídeo aqui ou clique para escolher">
+              <div class="drop-ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 001 1h14a1 1 0 001-1v-3"/></svg>
+              </div>
+              <p class="drop-t">Arraste e solte seu vídeo aqui</p>
+              <p class="drop-s">ou</p>
+              <button class="btn btn-dark btn-lg" type="button" id="pickVideo">Escolher vídeo</button>
+              <input id="videoInput" type="file" accept="video/mp4,video/quicktime,.mp4,.mov,.m4v" hidden>
+              <p class="drop-f">MP4 ou MOV · até 500 MB · até 15 segundos</p>
+            </div>
+            <p class="msg msg-err" id="videoErr" role="alert" hidden></p>
+            <button class="linkbtn" id="useSample" type="button">Sem vídeo à mão? Testar com um exemplo</button>
+            <ul class="mini">
+              <li><span class="ck">✓</span> Prévia grátis com marca d'água</li>
+              <li><span class="ck">✓</span> Pague só para baixar em 1080p Full HD</li>
+            </ul>
+          </div>
+
+          <div class="st st-proc">
+            <div class="card-head"><h2 id="procTitle">Melhorando seu vídeo…</h2><span class="chip chip-sim" id="procChip">simulação</span></div>
+            <div class="file-row">
+              <span class="file-ico" aria-hidden="true">▶</span>
+              <div class="file-meta"><strong id="fileName">video.mp4</strong><span id="fileInfo">0 MB</span></div>
+            </div>
+            <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress">
+              <div class="progress-bar" id="progressBar"></div>
+            </div>
+            <div class="progress-row"><span id="progressStep">Enviando arquivo…</span><b id="progressPct">0%</b></div>
+            <ol class="steps-mini" id="stepsMini">
+              <li>Enviando</li><li>Analisando quadros</li><li>Melhorando com IA</li><li>Gerando prévia</li>
+            </ol>
+            <p class="note" id="procNote">Exemplo de demonstração: o processamento aqui é só visual.</p>
+          </div>
+
+          <div class="st st-pronto">
+            <div class="card-head"><h2 id="readyTitle">Sua prévia está pronta</h2><span class="chip" id="resChip">360p → 1080p Full HD</span></div>
+            <div class="stage" id="stage">
+              <video id="prevVideo" controls muted playsinline preload="metadata" hidden></video>
+              <img id="prevImg" class="kenburns" src="img/depois-1080p.jpg" alt="Prévia do vídeo melhorado em 1080p Full HD" hidden>
+              <div class="wm" id="wmVideo" aria-hidden="true"></div>
+              <span class="stage-tag" id="stageTag">Prévia com marca d'água</span>
+            </div>
+
+            <div class="buy" id="buyBlock">
+              <div class="manut-box" id="avisoManutencaoPago" role="status" hidden>
+                <strong>Pausa para manutenção</strong>
+                <p>O processamento pago de vídeos está pausado por alguns instantes para manutenção. Por enquanto não estamos aceitando novos pagamentos. Você ainda pode enviar seu vídeo e ver a prévia grátis. Volte em breve!</p>
+              </div>
+              <div class="pkg-use" id="pkgUse" hidden>
+                <p class="pkg-use-t" id="pkgUseTxt"></p>
+                <button class="btn btn-dark btn-lg btn-block" id="pkgUseBtn" type="button">Usar 1 crédito neste vídeo</button>
+              </div>
+              <p class="msg msg-err" id="pkgMsg" role="alert" hidden></p>
+
+              <p class="buy-t">O que você quer levar?</p>
+              <div class="opts" role="radiogroup" aria-label="Produto">
+                <button type="button" class="opt is-on" role="radio" aria-checked="true" data-prod="avulso">
+                  <span class="opt-n">1 vídeo</span>
+                  <span class="opt-s">só o vídeo que você enviou</span>
+                </button>
+                <button type="button" class="opt" role="radio" aria-checked="false" data-prod="pacote5">
+                  <span class="badge">5 vídeos</span>
+                  <span class="opt-n">Pacote de 5 vídeos</span>
+                  <span class="opt-s">use quando quiser, por 15 dias</span>
+                </button>
+              </div>
+              <p class="fine pkg-note" id="pkgNote" hidden>Escolha de 1 a 5 vídeos de até 15 segundos. Cada vídeo usa 1 crédito; o que sobrar fica no código do pacote por 15 dias.</p>
+
+              <div class="pack" id="packBox" hidden>
+                <button type="button" class="btn btn-dark btn-block" id="packPick">Enviar vídeos do pacote</button>
+                <input id="packInput" type="file" accept="video/*,.mp4,.mov,.m4v" multiple hidden>
+                <p class="msg" id="packMsg" role="status" hidden></p>
+                <ol class="pack-list" id="packList" aria-label="Vídeos do pacote"></ol>
+                <p class="fine pack-count" id="packCount"></p>
+                <p class="msg msg-err" id="packAviso" role="status" hidden></p>
+              </div>
+
+              <p class="buy-t">Escolha como pagar para baixar em 1080p Full HD, sem marca d'água:</p>
+              <div class="opts" role="radiogroup" aria-label="Forma de pagamento">
+                <button type="button" class="opt opt-pix is-on" role="radio" aria-checked="true" data-method="pix">
+                  <span class="badge">Mais barato</span>
+                  <span class="opt-n">Pix</span>
+                  <span class="opt-p" id="precoPix">R$ 1,87</span>
+                  <span class="opt-s">aprovação na hora</span>
+                </button>
+                <button type="button" class="opt opt-card" role="radio" aria-checked="false" data-method="card">
+                  <span class="opt-n">Cartão</span>
+                  <span class="opt-p" id="precoCartao">R$ 1,99</span>
+                  <span class="opt-s">crédito ou débito</span>
+                </button>
+              </div>
+              <button class="btn btn-accent btn-lg btn-block" id="payBtn" type="button">Pagar com Pix · R$ 1,87</button>
+              <p class="fine pack-hint" id="packHint" role="status" hidden></p>
+              <button class="linkbtn" id="resetBtn" type="button">Trocar de vídeo</button>
+              <button class="linkbtn" id="pkgHave" type="button">Já comprei um pacote? Digite o código</button>
+              <div class="pkg-code" id="pkgCodeBox" hidden>
+                <input id="pkgCodeIn" type="text" placeholder="N10-XXXX-XXXX-XXXX-XXXX" maxlength="40" autocomplete="off" spellcheck="false" aria-label="Código do pacote">
+                <button class="btn btn-outline" id="pkgCodeOk" type="button">Validar</button>
+              </div>
+            </div>
+
+            <div class="paid" id="paidBlock" hidden>
+              <p class="paid-ok"><span class="ck ck-big">✓</span> Pagamento aprovado</p>
+              <button class="btn btn-dark btn-lg btn-block" id="dlBtn" type="button">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M7 11l5 5 5-5"/><path d="M4 20h16"/></svg>
+                Baixar em 1080p Full HD
+              </button>
+              <button class="linkbtn" id="resetBtn2" type="button">Melhorar outro vídeo</button>
+            </div>
+          </div>
+        </div>
+        <p class="under-card">1 vídeo: <b>R$ 1,87</b> no Pix · <b>R$ 1,99</b> no cartão. Pacote de 5 vídeos: <b>R$ 9,35</b> no Pix · <b>R$ 9,95</b> no cartão. Vídeos de até 15 segundos.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="como-funciona">
+    <div class="wrap">
+      <h2 class="sec-t">Como funciona</h2>
+      <div class="how">
+        <article class="how-i"><span class="how-n">1</span><h3>Entre e envie</h3><p>Entre com o e-mail e arraste um vídeo MP4 ou MOV em 360p ou 720p.</p></article>
+        <article class="how-i"><span class="how-n">2</span><h3>Veja a prévia</h3><p>A IA reconstrói detalhes e você confere o resultado em 1080p Full HD, com marca d'água, de graça.</p></article>
+        <article class="how-i"><span class="how-n">3</span><h3>Pague e baixe</h3><p>1 vídeo por R$ 1,87 no Pix ou R$ 1,99 no cartão (ou pacote de 5 vídeos). A IA melhora o vídeo em poucos minutos e o download em 1080p Full HD fica disponível por 24 horas.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec-alt" id="fotos">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="pill pill-soft">Grátis</span>
+          <h2 class="sec-t">Fotos grátis: 5 por dia</h2>
+          <p class="sec-p">Entre com o e-mail e teste a qualidade com suas fotos. São 5 por dia por pessoa, com a marca “Nitidez 10 Pro”.</p>
+        </div>
+        <div class="quota" aria-live="polite">
+          <div class="quota-n" id="quotaText">Entre para usar 5 fotos grátis por dia</div>
+          <div class="pips" id="pips" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="quota-s">O limite é por e-mail e zera à meia-noite.</div>
+        </div>
+      </div>
+
+      <div class="photo-grid">
+        <div class="card photo-up">
+          <div class="drop drop-sm" id="photoDrop" tabindex="0" role="button" aria-label="Arraste fotos aqui ou clique para escolher">
+            <p class="drop-t">Arraste suas fotos aqui</p>
+            <button class="btn btn-dark" type="button" id="pickPhotos">Escolher fotos</button>
+            <input id="photoInput" type="file" accept="image/jpeg,image/png,image/webp" multiple hidden>
+            <p class="drop-f">JPG, PNG ou WebP · várias de uma vez</p>
+          </div>
+          <p class="msg" id="photoMsg" role="status" hidden></p>
+          <button class="linkbtn" id="resetQuota" type="button">Zerar contador (só para testar o protótipo)</button>
+        </div>
+        <div class="results" id="results" aria-live="polite">
+          <p class="results-empty" id="resultsEmpty">As fotos melhoradas aparecem aqui.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="sec sec-tools" id="ferramentas">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="pill pill-soft">Grátis</span>
+          <h2 class="sec-t">Ferramentas grátis</h2>
+          <p class="sec-p">Cole o link, escolha <b>vídeo (MP4)</b> ou <b>só o áudio (MP3)</b> e baixe. Sem cadastro e sem marca d'água. Depois, se o vídeo estiver borrado, é só trazer para o Nitidez 10 Pro e melhorar para 1080p Full HD.</p>
+        </div>
+        <a class="btn btn-outline" href="#enviar">Melhorar um vídeo</a>
+      </div>
+
+      <div class="tools">
+
+        <article class="card tool" data-plat="youtube">
+          <div class="tool-head">
+            <span class="tool-ico tool-ico-youtube"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4.5" fill="currentColor"/><path d="M10 9.2v5.6l5-2.8z" fill="#fff"/></svg></span>
+            <div>
+              <h3>Baixar vídeo do YouTube</h3>
+              <p class="tool-sub">Vídeos, Shorts e lives gravadas.</p>
+            </div>
+            <span class="chip chip-sim tool-chip">em breve</span>
+          </div>
+          <label class="lbl" for="tool-youtube-url">Cole o link do YouTube</label>
+          <div class="tool-field">
+            <input class="inp" id="tool-youtube-url" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://www.youtube.com/watch?v=…">
+            <button class="btn btn-outline btn-sm tool-paste" type="button">Colar</button>
+          </div>
+          <div class="seg" role="radiogroup" aria-label="Formato do download do YouTube">
+            <button type="button" class="seg-b is-on" role="radio" aria-checked="true" data-mode="video"><span class="seg-n">Vídeo</span><span class="seg-s">MP4</span></button>
+            <button type="button" class="seg-b" role="radio" aria-checked="false" data-mode="audio"><span class="seg-n">Só áudio</span><span class="seg-s">MP3</span></button>
+          </div>
+          <button class="btn btn-accent btn-lg btn-block tool-go" type="button">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M7 11l5 5 5-5"/><path d="M4 20h16"/></svg>
+            <span class="tool-go-t">Baixar vídeo (MP4)</span>
+          </button>
+          <p class="msg tool-msg" role="status" aria-live="polite" hidden></p>
+        </article>
+
+        <article class="card tool" data-plat="instagram">
+          <div class="tool-head">
+            <span class="tool-ico tool-ico-instagram"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".9" fill="currentColor" stroke="none"/></svg></span>
+            <div>
+              <h3>Baixar vídeo do Instagram</h3>
+              <p class="tool-sub">Reels e vídeos de publicações.</p>
+            </div>
+            <span class="chip chip-sim tool-chip">em breve</span>
+          </div>
+          <label class="lbl" for="tool-instagram-url">Cole o link do Instagram</label>
+          <div class="tool-field">
+            <input class="inp" id="tool-instagram-url" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://www.instagram.com/reel/…">
+            <button class="btn btn-outline btn-sm tool-paste" type="button">Colar</button>
+          </div>
+          <div class="seg" role="radiogroup" aria-label="Formato do download do Instagram">
+            <button type="button" class="seg-b is-on" role="radio" aria-checked="true" data-mode="video"><span class="seg-n">Vídeo</span><span class="seg-s">MP4</span></button>
+            <button type="button" class="seg-b" role="radio" aria-checked="false" data-mode="audio"><span class="seg-n">Só áudio</span><span class="seg-s">MP3</span></button>
+          </div>
+          <button class="btn btn-accent btn-lg btn-block tool-go" type="button">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M7 11l5 5 5-5"/><path d="M4 20h16"/></svg>
+            <span class="tool-go-t">Baixar vídeo (MP4)</span>
+          </button>
+          <p class="msg tool-msg" role="status" aria-live="polite" hidden></p>
+        </article>
+
+        <article class="card tool" data-plat="tiktok">
+          <div class="tool-head">
+            <span class="tool-ico tool-ico-tiktok"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3v11.2a3.7 3.7 0 11-3.7-3.7"/><path d="M14 3c.4 2.6 2.1 4.2 5 4.4"/></svg></span>
+            <div>
+              <h3>Baixar vídeo do TikTok</h3>
+              <p class="tool-sub">Vídeos públicos, inclusive links curtos.</p>
+            </div>
+            <span class="chip chip-sim tool-chip">em breve</span>
+          </div>
+          <label class="lbl" for="tool-tiktok-url">Cole o link do TikTok</label>
+          <div class="tool-field">
+            <input class="inp" id="tool-tiktok-url" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://www.tiktok.com/@usuario/video/…">
+            <button class="btn btn-outline btn-sm tool-paste" type="button">Colar</button>
+          </div>
+          <div class="seg" role="radiogroup" aria-label="Formato do download do TikTok">
+            <button type="button" class="seg-b is-on" role="radio" aria-checked="true" data-mode="video"><span class="seg-n">Vídeo</span><span class="seg-s">MP4</span></button>
+            <button type="button" class="seg-b" role="radio" aria-checked="false" data-mode="audio"><span class="seg-n">Só áudio</span><span class="seg-s">MP3</span></button>
+          </div>
+          <button class="btn btn-accent btn-lg btn-block tool-go" type="button">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M7 11l5 5 5-5"/><path d="M4 20h16"/></svg>
+            <span class="tool-go-t">Baixar vídeo (MP4)</span>
+          </button>
+          <p class="msg tool-msg" role="status" aria-live="polite" hidden></p>
+        </article>
+      </div>
+
+      <p class="tools-note" id="toolsNote"><b>Prévia em construção:</b> os campos já conferem se o link é do site certo, mas o servidor de downloads ainda não está conectado. Quando estiver, o botão passa a baixar de verdade.</p>
+      <p class="fine tools-legal">Baixe apenas vídeos seus ou que você tenha permissão para usar. Respeite os direitos autorais e os termos de cada plataforma. YouTube, Instagram e TikTok são marcas de seus respectivos donos, sem ligação com o Nitidez 10 Pro.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="precos">
+    <div class="wrap">
+      <h2 class="sec-t center">Preços simples, sem assinatura</h2>
+      <p class="sec-p center">Sem assinatura. Você só paga quando gostar da prévia e quiser baixar em 1080p Full HD. Cada vídeo pode ter até 15 segundos.</p>
+      <h3 class="prices-t">1 vídeo</h3>
+      <div class="prices">
+        <article class="price price-pix">
+          <span class="badge badge-abs">Mais barato</span>
+          <h3>Pix</h3>
+          <p class="price-v">R$ 1,87 <small>por vídeo</small></p>
+          <ul>
+            <li>Aprovação na hora</li>
+            <li>Download em 1080p Full HD, sem marca d'água</li>
+            <li>Economia de R$ 0,12 em cada vídeo</li>
+          </ul>
+          <button class="btn btn-accent btn-block" type="button" data-buy="pix" data-prod="avulso">Pagar com Pix</button>
+        </article>
+        <article class="price">
+          <h3>Cartão</h3>
+          <p class="price-v">R$ 1,99 <small>por vídeo</small></p>
+          <ul>
+            <li>Crédito ou débito</li>
+            <li>Download em 1080p Full HD, sem marca d'água</li>
+            <li>Pagamento único, sem recorrência</li>
+          </ul>
+          <button class="btn btn-outline btn-block" type="button" data-buy="card" data-prod="avulso">Pagar com cartão</button>
+        </article>
+      </div>
+      <h3 class="prices-t">Pacote de 5 vídeos</h3>
+      <p class="sec-p center">Pague uma vez e melhore 5 vídeos quando quiser (os créditos valem por 15 dias). Mesmo preço de 5 vídeos avulsos, sem pagar de novo a cada um.</p>
+      <div class="prices">
+        <article class="price price-pix">
+          <span class="badge badge-abs">Mais barato</span>
+          <h3>Pix</h3>
+          <p class="price-v">R$ 9,35 <small>5 vídeos</small></p>
+          <ul>
+            <li>5 × R$ 1,87 · aprovação na hora</li>
+            <li>Você recebe um código para usar os créditos</li>
+            <li>Cada vídeo com até 15 segundos</li>
+          </ul>
+          <button class="btn btn-accent btn-block" type="button" data-buy="pix" data-prod="pacote5">Pagar pacote com Pix</button>
+        </article>
+        <article class="price">
+          <h3>Cartão</h3>
+          <p class="price-v">R$ 9,95 <small>5 vídeos</small></p>
+          <ul>
+            <li>5 × R$ 1,99 · crédito ou débito</li>
+            <li>Você recebe um código para usar os créditos</li>
+            <li>Pagamento único, sem recorrência</li>
+          </ul>
+          <button class="btn btn-outline btn-block" type="button" data-buy="card" data-prod="pacote5">Pagar pacote com cartão</button>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec-alt" id="duvidas">
+    <div class="wrap wrap-narrow">
+      <h2 class="sec-t center">Bom saber</h2>
+      <div class="faq">
+        <details open>
+          <summary>O que acontece com o meu arquivo? (LGPD)</summary>
+          <p>Seu vídeo é usado somente para gerar a melhoria. Os arquivos enviados e os resultados são apagados automaticamente em até 24 horas depois do processamento. Não usamos seus vídeos para treinar modelos nem os compartilhamos com terceiros. Você pode pedir a exclusão antes disso pelo e-mail de contato, conforme a LGPD.</p>
+        </details>
+        <details>
+          <summary>Por que preciso entrar com o e-mail?</summary>
+          <p>O e-mail identifica você para liberar o teste (prévia do vídeo e as 5 fotos grátis por dia) e para controlar esse limite. Nesta demonstração o código de acesso é simulado e os dados ficam só neste navegador. Na versão real, o código chega de verdade no seu e-mail e a base fica no servidor.</p>
+        </details>
+        <details>
+          <summary>Quais formatos posso enviar?</summary>
+          <p>MP4 e MOV, de até 500 MB e com no máximo 15 segundos de duração (se passar disso, o site avisa e você corta o vídeo antes de enviar). A melhoria funciona para vídeos de origem em 360p ou 720p e entrega 1080p (Full HD). O vídeo final sai em MP4.</p>
+        </details>
+        <details>
+          <summary>Quanto tempo leva o processamento?</summary>
+          <p>Depende da duração e do tamanho do vídeo. Como referência, um vídeo curto de 30 segundos leva alguns minutos. Você acompanha a barra de progresso e pode ver a prévia assim que ela fica pronta.</p>
+        </details>
+        <details>
+          <summary>Como funciona o pagamento?</summary>
+          <p>A prévia é grátis e tem marca d'água. Para baixar o vídeo limpo em 1080p Full HD, você paga R$ 1,87 no Pix ou R$ 1,99 no cartão por vídeo, ou leva um pacote de 5 vídeos por R$ 9,35 (Pix) ou R$ 9,95 (cartão). No pacote, você recebe um código para usar os outros créditos em até 15 dias. Depois da aprovação, o botão “Baixar em 1080p Full HD” é liberado na hora.</p>
+        </details>
+        <details>
+          <summary>A IA inventa detalhes?</summary>
+          <p>Ela reconstrói bordas, texturas e reduz ruído com base no que existe no vídeo. O resultado costuma ficar bem mais nítido, mas não substitui uma gravação original em 1080p Full HD.</p>
+        </details>
+        <details>
+          <summary>Como funcionam as fotos grátis?</summary>
+          <p>Cada e-mail pode melhorar até 5 fotos por dia, de graça, sempre com marca d'água na prévia. O contador zera à meia-noite e vale por pessoa (por e-mail), não por aparelho.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap foot-in">
+    <div>
+      <a class="foot-logo-wrap" href="#topo">
+        <img class="foot-logo" src="img/logo-wordmark.png" alt="Nitidez 10 Pro" width="184" height="46">
+      </a>
+      <p class="foot-s">© 2026 Nitidez 10 Pro. Todos os direitos reservados.</p>
+      <p class="foot-stats" id="footStats" hidden aria-live="polite"></p>
+    </div>
+    <nav class="foot-nav" aria-label="Rodapé">
+      <a href="#duvidas">Privacidade e LGPD</a>
+      <a href="#duvidas">Termos de uso</a>
+      <a href="#contato">Contato</a>
+      <a href="?admin=1" id="adminLink">Admin (protótipo)</a>
+    </nav>
+    <div class="foot-contato" id="contato">
+      <h2 class="foot-contato-t">Contato</h2>
+      <div class="foot-contato-list">
+        <div class="foot-c">
+          <span class="foot-c-l">E-mail</span>
+          <a class="foot-c-v" id="cfgEmail" href="mailto:imaqualyt@gmail.com">imaqualyt@gmail.com</a>
+        </div>
+        <!-- O WhatsApp é preenchido pelo arquivo config.js (um só lugar para editar). -->
+        <div class="foot-c is-prov" id="cfgWhats">
+          <span class="foot-c-l">WhatsApp <span class="foot-badge">em breve / provisório</span></span>
+          <span class="foot-c-v foot-c-inert" aria-disabled="true">[seu WhatsApp] — ex.: +55 11 99999-0000</span>
+        </div>
+      </div>
+    </div>
+    <p class="foot-proto">Pagamento real via InfinitePay e melhoria do vídeo por IA (Real-ESRGAN). O login por e-mail e as fotos grátis ainda são demonstrações.</p>
+  </div>
+</footer>
+
+<!-- login -->
+<div class="modal" id="loginModal" hidden>
+  <div class="modal-bg" data-login-close></div>
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+    <button class="modal-x" type="button" data-login-close aria-label="Fechar">×</button>
+    <div class="sim-banner" role="note">SIMULAÇÃO — nenhum e-mail é enviado de verdade</div>
+    <h2 id="loginTitle">Entre para testar</h2>
+    <p class="login-lead">Para melhorar um vídeo ou usar as fotos grátis, entre com o seu e-mail.</p>
+
+    <div id="loginStep1">
+      <label class="lbl" for="loginEmail">E-mail</label>
+      <input id="loginEmail" class="inp" type="email" autocomplete="email" placeholder="voce@email.com" inputmode="email">
+      <label class="lbl" for="loginName">Nome (opcional)</label>
+      <input id="loginName" class="inp" type="text" autocomplete="name" placeholder="Como podemos te chamar?">
+      <label class="chk" for="loginLgpd">
+        <input id="loginLgpd" type="checkbox">
+        <span>Autorizo o uso do meu e-mail para criar a conta, controlar o limite diário de fotos e enviar o código de acesso, conforme a LGPD. Posso pedir a exclusão a qualquer momento.</span>
+      </label>
+      <p class="msg msg-err" id="loginErr" role="alert" hidden></p>
+      <button type="button" class="btn btn-accent btn-lg btn-block" id="sendCodeBtn">Enviar código de acesso</button>
+    </div>
+
+    <div id="loginStep2" hidden>
+      <p class="login-lead">Enviamos um código de 6 dígitos para <b id="loginEmailEcho"></b>.</p>
+      <div class="code-box">
+        <div style="font-size:13px;font-weight:700;color:#7A5200;margin-bottom:6px">Código de demonstração (simulação)</div>
+        <div class="code-n" id="simCode">000000</div>
+        <div style="font-size:13px;color:#7A5200;margin-top:6px">Nenhum e-mail foi enviado de verdade.</div>
+      </div>
+      <label class="lbl" for="loginCode">Código de confirmação</label>
+      <input id="loginCode" class="inp" type="text" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="000000">
+      <p class="msg msg-err" id="codeErr" role="alert" hidden></p>
+      <button type="button" class="btn btn-accent btn-lg btn-block" id="confirmLoginBtn">Confirmar e entrar</button>
+      <button type="button" class="linkbtn" id="backLoginBtn">Usar outro e-mail</button>
+    </div>
+  </div>
+</div>
+
+<!-- pagamento -->
+<div class="modal" id="modal" hidden>
+  <div class="modal-bg" data-close></div>
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button class="modal-x" type="button" data-close aria-label="Fechar">×</button>
+    <h2 id="modalTitle">Pagamento seguro</h2>
+
+    <div class="pane pane-wait" id="payWait" aria-live="polite">
+      <div class="spin" aria-hidden="true"></div>
+      <p id="payWaitMsg">Criando seu pagamento…</p>
+      <p class="fine">Você será levado à página segura da InfinitePay para pagar com <b id="payWaitMet">Pix</b>.</p>
+    </div>
+
+    <div class="pane" id="payErr" hidden>
+      <p class="sim-note" id="payErrMsg">Não foi possível iniciar o pagamento agora.</p>
+      <p class="fine" id="payManualWarn"><b>Atenção:</b> o link alternativo recebe o pagamento, mas <b>não processa o vídeo automaticamente</b>. Se usar, mande o comprovante para o nosso e-mail e nós liberamos o seu vídeo manualmente.</p>
+      <button type="button" class="btn btn-accent btn-lg btn-block" id="payRetry">Tentar de novo</button>
+      <a class="btn btn-outline btn-block" id="payManual" target="_blank" rel="noopener" href="#">Pagar R$ 1,99 pelo link alternativo (1 vídeo, Pix ou cartão)</a>
+      <p class="fine" id="payManualFine">O link alternativo cobra R$ 1,99 (1 vídeo, Pix ou cartão).</p>
+    </div>
+  </div>
+</div>
+
+<!-- admin -->
+<div class="admin" id="adminView" hidden>
+  <div class="wrap">
+    <div class="admin-head">
+      <div>
+        <span class="pill pill-soft">Protótipo · localStorage</span>
+        <h1>Base de e-mails</h1>
+        <p class="sec-p">Cadastros gravados só neste navegador. Na versão real, isso fica no servidor. Abra com <code>?admin=1</code>.</p>
+      </div>
+      <div class="admin-actions">
+        <button type="button" class="btn btn-accent" id="exportCsv">Exportar CSV</button>
+        <button type="button" class="btn btn-outline" id="closeAdmin">Voltar ao site</button>
+      </div>
+    </div>
+    <div class="admin-table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>E-mail</th>
+            <th>Nome</th>
+            <th>Cadastro</th>
+            <th>Último acesso</th>
+            <th>Fotos hoje</th>
+          </tr>
+        </thead>
+        <tbody id="adminBody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<script src="config.js"></script>
+<script src="app.js"></script>
+<script src="ferramentas.js?v=20261211a"></script>
+<script>
+(function () {
+  var el = document.getElementById("footStats");
+  if (!el) { return; }
+  var url = "api/contadores.php";
+  function fmt(n) { return Number(n).toLocaleString("pt-BR"); }
+  function texto(v, vid) {
+    var a = (v === 1) ? "<b>1</b> visita" : "<b>" + fmt(v) + "</b> visitas";
+    var b = (vid === 1) ? "<b>1</b> vídeo melhorado" : "<b>" + fmt(vid) + "</b> vídeos melhorados";
+    return a + " · " + b;
+  }
+  function mostrar(d) {
+    if (!d || typeof d.visitas !== "number" || typeof d.videos !== "number") { return; }
+    el.innerHTML = texto(d.visitas, d.videos);
+    el.hidden = false;
+  }
+  var ja = false;
+  try { ja = sessionStorage.getItem("n10_visita") === "1"; } catch (e) {}
+  var req = ja
+    ? fetch(url, { credentials: "same-origin", cache: "no-store" })
+    : fetch(url, { method: "POST", credentials: "same-origin", cache: "no-store", headers: { "Accept": "application/json" } });
+  req.then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (d) {
+      if (!d || !d.ok) { return; }
+      mostrar(d);
+      if (!ja) { try { sessionStorage.setItem("n10_visita", "1"); } catch (e) {} }
+    })
+    .catch(function () {});
+})();
+</script>
+</body>
+</html>
