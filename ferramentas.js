@@ -4,7 +4,7 @@
 (function () {
   "use strict";
   var API = (window.N10_DOWNLOADER_API || "").replace(/\/+$/, "");
-  var NOMES = { youtube: "YouTube", instagram: "Instagram", tiktok: "TikTok" };
+  var NOMES = { youtube: "YouTube", instagram: "Instagram", tiktok: "TikTok", facebook: "Facebook" };
 
   function host(u) { return u.hostname.toLowerCase().replace(/^(www|m|mobile|music|vm|vt)\./, ""); }
 
@@ -13,6 +13,7 @@
     if (/(^|\.)youtube\.com$|(^|\.)youtube-nocookie\.com$|^youtu\.be$/.test(h)) { return "youtube"; }
     if (/(^|\.)instagram\.com$|^instagr\.am$/.test(h)) { return "instagram"; }
     if (/(^|\.)tiktok\.com$/.test(h)) { return "tiktok"; }
+    if (/(^|\.)facebook\.com$|^fb\.watch$|^(www\.)?fb\.com$/.test(h)) { return "facebook"; }
     return null;
   }
 
@@ -27,7 +28,7 @@
     if (u.protocol !== "https:" && u.protocol !== "http:") { return { ok: false, motivo: "Use um link que comece com https://" }; }
     var outra = plataformaDe(u);
     if (!outra) { return { ok: false, motivo: "Esse link não é do " + NOMES[plat] + ". Cole um link do " + NOMES[plat] + "." }; }
-    if (outra !== plat) { return { ok: false, motivo: "Esse link é do " + NOMES[outra] + ". Use o cartão do " + NOMES[outra] + " logo ao lado." }; }
+    if (outra !== plat) { return { ok: false, motivo: "Esse link é do " + NOMES[outra] + ". Use o cartão do " + NOMES[outra] + " nesta mesma seção." }; }
     var p = u.pathname.replace(/\/+$/, "");
     var h = host(u);
     if (plat === "youtube") {
@@ -49,6 +50,15 @@
       if ((u.hostname.toLowerCase() === "vm.tiktok.com" || u.hostname.toLowerCase() === "vt.tiktok.com") && /^\/[\w-]{6,}$/.test(p)) { return { ok: true, url: u.href }; }
       if (/^\/t\/[\w-]{6,}$/.test(p)) { return { ok: true, url: u.href }; }
       return { ok: false, motivo: "Não achei o vídeo nesse link. Use um link como tiktok.com/@usuario/video/… ou o link curto vm.tiktok.com/…" };
+    }
+    if (plat === "facebook") {
+      var hf = u.hostname.toLowerCase(), vq = u.searchParams.get("v") || "";
+      if (hf === "fb.watch") { if (/^\/[\w-]{5,}$/.test(p)) { return { ok: true, url: u.href }; } }
+      else if (/^\/([^/]+\/)?videos\/([^/]+\/)?\d{5,}$/.test(p) || /^\/reel\/\d{5,}$/.test(p) ||
+               /^\/share\/(v|r)\/[\w-]{5,}$/.test(p) || ((p === "/watch" || p === "/watch/live" || p === "/video.php") && /^\d{5,}$/.test(vq))) {
+        return { ok: true, url: u.href };
+      }
+      return { ok: false, motivo: "Não achei o vídeo nesse link. Use o link de um vídeo ou Reel: facebook.com/…/videos/…, facebook.com/reel/…, facebook.com/share/v/… ou fb.watch/…" };
     }
     return { ok: false, motivo: "Link não reconhecido." };
   }

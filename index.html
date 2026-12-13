@@ -11,7 +11,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="img/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="512x512" href="img/icon-512.png">
 <link rel="stylesheet" href="styles.css?v=20261206a">
-<link rel="stylesheet" href="ferramentas.css?v=20261212a">
+<link rel="stylesheet" href="ferramentas.css?v=20261213a">
 </head>
 <body>
 
@@ -241,7 +241,7 @@
         <div>
           <span class="pill pill-soft">Grátis</span>
           <h2 class="sec-t">Ferramentas grátis</h2>
-          <p class="sec-p">Cole o link, escolha <b>vídeo (MP4)</b> ou <b>só o áudio (MP3)</b> e baixe. Sem cadastro e sem marca d'água. Vídeos de até 15 minutos. Depois, se o vídeo estiver borrado, é só trazer para o Nitidez 10 Pro e melhorar para 1080p Full HD.</p>
+          <p class="sec-p">Cole o link, escolha <b>vídeo (MP4)</b> ou <b>só o áudio (MP3)</b> e baixe do YouTube, Instagram, TikTok ou Facebook. Sem cadastro e sem marca d'água. Vídeos de até 15 minutos. Depois, se o vídeo estiver borrado, é só trazer para o Nitidez 10 Pro e melhorar para 1080p Full HD.</p>
         </div>
         <a class="btn btn-outline" href="#enviar">Melhorar um vídeo</a>
       </div>
@@ -319,8 +319,32 @@
           </button>
           <p class="msg tool-msg" role="status" aria-live="polite" hidden></p>
         </article>
+
+        <article class="card tool" data-plat="facebook">
+          <div class="tool-head">
+            <span class="tool-ico tool-ico-facebook"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M13.3 20v-6.2h2.1l.3-2.5h-2.4V9.8c0-.7.2-1.2 1.2-1.2h1.3V6.4c-.2 0-1-.1-1.9-.1-1.9 0-3.2 1.2-3.2 3.3v1.8H8.6v2.5h2.1V20z" fill="#fff"/></svg></span>
+            <div>
+              <h3>Baixar vídeo do Facebook</h3>
+              <p class="tool-sub">Vídeos e Reels públicos, inclusive links fb.watch.</p>
+            </div>
+          </div>
+          <label class="lbl" for="tool-facebook-url">Cole o link do Facebook</label>
+          <div class="tool-field">
+            <input class="inp" id="tool-facebook-url" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://www.facebook.com/…/videos/…">
+            <button class="btn btn-outline btn-sm tool-paste" type="button">Colar</button>
+          </div>
+          <div class="seg" role="radiogroup" aria-label="Formato do download do Facebook">
+            <button type="button" class="seg-b is-on" role="radio" aria-checked="true" data-mode="video"><span class="seg-n">Vídeo</span><span class="seg-s">MP4</span></button>
+            <button type="button" class="seg-b" role="radio" aria-checked="false" data-mode="audio"><span class="seg-n">Só áudio</span><span class="seg-s">MP3</span></button>
+          </div>
+          <button class="btn btn-accent btn-lg btn-block tool-go" type="button">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M7 11l5 5 5-5"/><path d="M4 20h16"/></svg>
+            <span class="tool-go-t">Baixar vídeo (MP4)</span>
+          </button>
+          <p class="msg tool-msg" role="status" aria-live="polite" hidden></p>
+        </article>
       </div>
-      <p class="fine tools-legal">Baixe apenas vídeos seus ou que você tenha permissão para usar. Respeite os direitos autorais e os termos de cada plataforma. YouTube, Instagram e TikTok são marcas de seus respectivos donos, sem ligação com o Nitidez 10 Pro.</p>
+      <p class="fine tools-legal">Baixe apenas vídeos seus ou que você tenha permissão para usar. Respeite os direitos autorais e os termos de cada plataforma. YouTube, Instagram, TikTok e Facebook são marcas de seus respectivos donos, sem ligação com o Nitidez 10 Pro.</p>
     </div>
   </section>
 
@@ -545,7 +569,7 @@
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 <script src="config.js"></script>
 <script src="app.js"></script>
-<script src="ferramentas.js?v=20261212a"></script>
+<script src="ferramentas.js?v=20261213a"></script>
 <script>
 (function () {
   var el = document.getElementById("footStats");
