@@ -22,3 +22,7 @@ window.NITIDEZ_CONFIG = {
      aparece no app InfinitePay, mas a página "liberacao.html" não é aberta depois de pagar. */
   linkManual: 'https://checkout.infinitepay.io/paulo-cesar-silva-ma-q09/vXqDBnCY6O'
 };
+
+/* Servidor das "Ferramentas grátis" (baixar vídeo/áudio do YouTube, Instagram e TikTok).
+   Deixe vazio ('') para desligar os downloads. */
+window.N10_DOWNLOADER_API = 'https://nitidez10pro-downloader-api.onrender.com';

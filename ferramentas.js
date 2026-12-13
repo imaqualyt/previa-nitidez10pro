@@ -115,26 +115,32 @@
       inp.classList.add("is-ok");
       var nomeModo = modo === "audio" ? "só o áudio (MP3)" : "o vídeo (MP4)";
       if (!API) {
-        mostrar("<b>Link do " + NOMES[plat] + " válido ✓</b> Quando o servidor de downloads estiver conectado, vamos baixar " + nomeModo + " daqui. Nesta prévia ainda não baixa nada.", "is-info", true);
+        mostrar("Os downloads estão desligados no momento. Tente de novo mais tarde.", "is-info");
         return;
       }
       go.disabled = true;
-      mostrar("Preparando " + nomeModo + "… pode levar alguns segundos.", "");
+      card.classList.add("is-busy");
+      goT.textContent = "Preparando…";
+      mostrar('<span class="tool-spin" aria-hidden="true"></span><span>Preparando ' + nomeModo + '… Isso leva de alguns segundos a 1 minuto. <span class="tool-cold">Se o servidor estava parado, o primeiro download pode demorar um pouco mais.</span></span>', "is-busy", true);
+      function fim() { go.disabled = false; card.classList.remove("is-busy"); rotulo(); }
       fetch(API + "/api/baixar", {
         method: "POST",
         headers: { "Content-Type": "application/json", "Accept": "application/json" },
         body: JSON.stringify({ url: v.url, plataforma: plat, formato: modo === "audio" ? "mp3" : "mp4" })
       }).then(function (r) { return r.json().catch(function () { return null; }); })
         .then(function (d) {
-          go.disabled = false;
-          if (d && d.ok && d.download_url) {
-            mostrar('Pronto! <a href="' + encodeURI(d.download_url) + '" download rel="noopener"><b>Toque aqui para baixar</b></a>.', "msg-ok", true);
+          fim();
+          if (d && d.ok && d.download_url && /^https:\/\//.test(d.download_url)) {
+            var titulo = String(d.titulo || "").replace(/[<>&"]/g, "");
+            mostrar('<b>Pronto!</b> O download de ' + (d.formato === "mp3" ? "MP3" : "MP4") + ' começou' + (titulo ? ' (' + titulo + ')' : '') + '. Se não começar, <a href="' + encodeURI(d.download_url) + '" rel="noopener"><b>toque aqui para baixar</b></a>. O link vale por 30 minutos.', "msg-ok", true);
+            var a = document.createElement("a"); a.href = d.download_url; a.rel = "noopener"; a.style.display = "none";
+            document.body.appendChild(a); a.click(); setTimeout(function () { a.remove(); }, 1000);
           } else {
             mostrar((d && d.erro) || "Não foi possível baixar esse vídeo agora. Confira se ele é público e tente de novo.", "msg-err");
           }
         })
         .catch(function () {
-          go.disabled = false;
+          fim();
           mostrar("Não conseguimos falar com o servidor de downloads. Tente de novo em instantes.", "msg-err");
         });
     });
@@ -142,9 +148,7 @@
   }
 
   Array.prototype.forEach.call(document.querySelectorAll(".tool[data-plat]"), iniciar);
-  if (API) {
-    var n = document.getElementById("toolsNote"); if (n) { n.hidden = true; }
-    Array.prototype.forEach.call(document.querySelectorAll(".tool-chip"), function (c) { c.hidden = true; });
-  }
+  /* Acorda o servidor (plano grátis dorme quando fica parado) quando a página abre. */
+  if (API && window.fetch) { try { fetch(API + "/health", { mode: "cors", cache: "no-store" }).catch(function () {}); } catch (e) {} }
   window.__n10ValidarLink = validar; /* usado nos testes */
 })();
