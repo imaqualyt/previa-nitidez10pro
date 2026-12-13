@@ -23,6 +23,6 @@ window.NITIDEZ_CONFIG = {
   linkManual: 'https://checkout.infinitepay.io/paulo-cesar-silva-ma-q09/vXqDBnCY6O'
 };
 
-/* Servidor das "Ferramentas grátis" (baixar vídeo/áudio do YouTube, Instagram e TikTok).
+/* Servidor das "Ferramentas grátis" (baixar vídeo/áudio do YouTube, Instagram, TikTok e Facebook).
    Deixe vazio ('') para desligar os downloads. */
 window.N10_DOWNLOADER_API = 'https://nitidez10pro-downloader-api.onrender.com';
